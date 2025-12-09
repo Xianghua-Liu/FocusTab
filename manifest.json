@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "FocusTab - 极简新标签页",
+  "version": "1.0",
+  "description": "自定义壁纸、Bing每日一图、常用网址导航。",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.bing.com/"
+  ],
+  "icons": {
+    "128": "icon.png" 
+  }
+}

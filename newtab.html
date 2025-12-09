@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 背景图层 -->
+    <div id="bg-layer"></div>
+    <div id="bg-overlay"></div>
+
+    <!--主要内容 -->
+    <div class="container">
+        <div id="clock-container">
+            <div id="time">00:00</div>
+            <div id="date">Loading...</div>
+            <div id="greeting">Hello</div>
+        </div>
+
+        <!-- 搜索框 (可选，默认使用Google) -->
+        <form action="https://www.google.com/search" method="get" class="search-box">
+            <input type="text" name="q" placeholder="Search Google..." autocomplete="off">
+        </form>
+
+        <!-- 快捷方式网格 -->
+        <div id="shortcuts-grid" class="shortcuts-grid">
+            <!-- 动态生成 -->
+        </div>
+    </div>
+
+    <!-- 设置按钮 -->
+    <div class="settings-btn" id="settings-toggle">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    </div>
+
+    <!-- 设置面板模态框 -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>设置</h3>
+                <span class="close-btn" id="close-settings">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>背景来源</label>
+                    <select id="bg-source">
+                        <option value="bing">Bing 每日一图</option>
+                        <option value="local">本地上传</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group" id="local-upload-group" style="display:none;">
+                    <label>上传壁纸 (建议 < 2MB)</label>
+                    <input type="file" id="bg-upload" accept="image/*">
+                </div>
+
+                <div class="setting-group">
+                    <label>添加快捷方式</label>
+                    <div class="add-shortcut-form">
+                        <input type="text" id="new-site-name" placeholder="名称 (如: Bilibili)">
+                        <input type="text" id="new-site-url" placeholder="网址 (如: bilibili.com)">
+                        <button id="add-site-btn">添加</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
